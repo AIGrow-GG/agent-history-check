@@ -1,0 +1,6 @@
+node_modules/
+.homes/
+logs/
+bin/
+venv/
+results.json

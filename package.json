@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "description": "The versions tested on 22 December 2026",
+  "dependencies": {
+    "@anthropic-ai/claude-code": "2.1.355",
+    "@charmland/crush": "1.1.0",
+    "@continuedev/cli": "1.5.47",
+    "@earendil-works/pi-coding-agent": "1.11.0",
+    "@kilocode/cli": "7.10.0",
+    "@qwen-code/qwen-code": "0.31.0",
+    "cline": "3.0.77"
+  }
+}

@@ -1,0 +1,2 @@
+mkdir -p ~/.continue; printf 'name: local\nversion: 1.0.0\nschema: v1\nmodels:\n  - name: m\n    provider: anthropic\n    model: %s\n    apiBase: %s/v1/\n    apiKey: sk-ant-local-0000\n    roles: [chat, edit]\n    capabilities: [tool_use]\n' "$M" "$URL" > ~/.continue/config.yaml
+turn(){ c=(); [ "$1" -gt 1 ] && c=(--resume); timeout 90 cn "${c[@]}" --config ~/.continue/config.yaml --auto -p "$2"; }
