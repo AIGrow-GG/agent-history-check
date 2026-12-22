@@ -54,7 +54,9 @@ What changed, agent by agent:
 
 ## Run it yourself
 
-Linux with Node 22, Python 3, git and bubblewrap. No API key: the agents get a fake one, an empty home folder and no view of your files.
+**Do not run this on a computer with files you care about yet.** Correction, 22 December 2026: this page said that the agents have no view of your files. That was wrong. `sandbox.sh` hides `/home`, but the agents can still read other folders and disks, use your network and see the environment variables of the shell that starts them, and `npm install` runs outside the sandbox. A corrected sandbox is on its way. The results above are not affected.
+
+Linux with Node 22, Python 3, git and bubblewrap. No API key: the agents get a fake one.
 
 ```
 npm install && npm rebuild cline

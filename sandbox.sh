@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # sandbox.sh <home> <command...>: runs a command with an empty home of its own and a fake key.
-# The agents run shell commands without asking, so they never see your real files.
+# Not a safe box yet: it hides /home, but not other folders, the network or this shell's environment.
 set -euo pipefail
 KIT="$(cd "$(dirname "$0")" && pwd)"; HOME_DIR="$KIT/.homes/$1"; shift; mkdir -p "$HOME_DIR" "$KIT/logs"
 NODE_DIR="$(dirname "$(readlink -f "$(command -v node)")")"
