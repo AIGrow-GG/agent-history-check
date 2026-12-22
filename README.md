@@ -54,18 +54,21 @@ What changed, agent by agent:
 
 ## Run it yourself
 
-**Do not run this on a computer with files you care about yet.** Correction, 22 December 2026: this page said that the agents have no view of your files. That was wrong. `sandbox.sh` hides `/home`, but the agents can still read other folders and disks, use your network and see the environment variables of the shell that starts them, and `npm install` runs outside the sandbox. A corrected sandbox is on its way. The results above are not affected.
-
 Linux with Node 22, Python 3, git and bubblewrap. No API key: the agents get a fake one.
 
+The agents run shell commands without asking, so `sandbox.sh` puts each one in a box that starts from an empty root. It sees the system's programs in `/usr`, this folder read-only, and an empty home of its own. It has no network but its own, and none of your environment variables. `./check-box.sh` tests this on your computer with system tools only; run it before you install anything. During `./install.sh` the box shares your network, so a package's install script can reach it, but not your files.
+
 ```
-npm install && npm rebuild cline
+./check-box.sh     # every line must say "closed"
+./install.sh       # the agents, in .packages
 mkdir -p bin       # put the goose and opencode binaries here
 ./all.sh           # everything, about 20 minutes
 ./all.sh crush     # one agent
 ```
 
 To add an agent, write `agents/<name>.sh` with a `turn` function that asks one question and resumes on the second, and add its start command to `live.sh`.
+
+**Correction.** Until this change, this page said that the agents had no view of your files. That was wrong: the first `sandbox.sh` hid only your home and temporary folders. An agent could read other disks, reach your network and read the environment variables of the shell that started it. If you used it, take the new script. The results of 22 December 2026 were recorded with the first script, so those agents had a network. The nine agents have not been run again in the new box yet.
 
 If a newer version behaves differently, open an issue with your `results.csv` and we will update the table.
 
