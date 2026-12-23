@@ -38,6 +38,8 @@ What changed, agent by agent:
 - **Goose 1.64.0** does not recognise Opus 5.6 in `goose run`. It leaves out the thinking settings and asks for at most 4,096 output tokens. The same command with Opus 5.5 is right, and so is `goose session` with 5.6.
 - **Aider 0.86.2** is not in the table because every request is refused: it sends `temperature: 0`. With `use_temperature: false` for the model in `.aider.model.settings.yml`, all three questions went through.
 
+If you are here because of that 400, [this guide](https://aigrow.gg/articles/claude-invalid-signature-thinking-block?utm_source=github&utm_medium=readme&utm_campaign=agent-history) explains what sets it off and how to fix it in your own code or in the agent you use.
+
 ## What it costs you
 
 **Thinking.** Agents that send `block_binding.prefix_mismatch_behavior: "drop_block"` get no error. The API leaves out the thinking that no longer matches, and the model goes on without it. Agents that don't send it get the 400, and the ones we tested then retry with no thinking at all.
